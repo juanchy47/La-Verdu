@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+    <title>Ingreso - San Antonio</title>
+    <style>
+        /* --- 1. FONDO Y CENTRADO --- */
+        body {
+            font-family: "Comic Relief", system-ui; 
+            background-color: #e9ecef; /* Un gris muy clarito para el fondo */
+            margin: 0;
+            height: 100vh; /* Ocupa el 100% de la altura de la pantalla */
+            
+            /* Usamos Flexbox para centrar la tarjeta en el medio exacto */
+            display: flex;
+            justify-content: center; /* Centra horizontalmente */
+            align-items: center;     /* Centra verticalmente */
+        }
+
+        /* --- 2. LA TARJETA BLANCA --- */
+        .tarjeta-login {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            
+            /* Aquí aplicamos la sombra que vimos antes */
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- 3. TEXTOS --- */
+        .tarjeta-login h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 32px;
+        }
+
+        .tarjeta-login p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        /* --- 4. CAJAS DE TEXTO (Inputs) --- */
+        .campo-entrada {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box; /* Evita que el padding rompa el ancho */
+            outline: none; /* Quita el borde azul por defecto */
+            transition: border-color 0.3s; /* Animación suave al hacer clic */
+        }
+
+        /* Cuando el usuario hace clic en la caja de texto, se pone verde */
+        .campo-entrada:focus {
+            border-color: #27ae60;
+        }
+
+        /* --- 5. EL BOTÓN --- */
+        .btn-ingresar {
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60; /* Verde San Antonio */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0px 4px 6px rgba(39, 174, 96, 0.3); /* Sombra verde */
+            transition: background-color 0.3s;
+        }
+
+        /* Cuando pasas el mouse por arriba del botón, se pone más oscuro */
+        .btn-ingresar:hover {
+            background-color: #219653;
+        }
+        .peso-panel {
+            margin-top: 25px;
+            padding: 18px;
+            border: 2px solid #dfe4ea;
+            border-radius: 14px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+        .peso-panel h3 {
+            margin: 0 0 10px;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        #weight-status {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .status-info {
+            color: #7f8c8d;
+        }
+        .status-connected {
+            color: #27ae60;
+        }
+        .status-error {
+            color: #c0392b;
+        }
+        #weight-value {
+            font-size: 28px;
+            color: #2c3e50;
+        }
+        .logo{
+            /*En este apartado modificamos el logo de la barra superior*/    
+            width: 10rem;
+            height: 7rem;
+
+      }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-login">
+        
+        <h2>La Verdu del San Antonio</h2>
+        <img class="logo" src="img/logoLogin.jpeg" alt="Logo">
+        <p>Sistema de Caja y Stock</p>
+
+        <form>
+            <input type="text" class="campo-entrada" placeholder="Usuario" required>
+            <input type="password" class="campo-entrada" placeholder="Contraseña" required>
+            
+            <button type="button" class="btn-ingresar">Ingresar</button>
+        </form>
+
+    </div>
+
+    <script src="src/login.js"></script>
+</body>
+</html>

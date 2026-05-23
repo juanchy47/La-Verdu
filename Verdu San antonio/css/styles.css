@@ -1,0 +1,96 @@
+:root {
+--primary-green: #82b746;
+--primary-yellow: #f6cf1d;
+--primary-purple: #45347c;
+--primary-red: #c33b2b;
+--text-color: #2d3436;
+--locked-color: #bdc3c7;
+--bg-color: #008000;
+--card-shadow: 0 .4rem .6rem rgba(0, 0, 0, 0.1);
+--primary-green-a50: rgba(130, 183, 70, 0.5);
+}
+html{
+    font-size: 62.5%;
+}
+
+body{
+    /* Aqui definimos el tipo de fuente para toda la pagina web */
+    font-size: 16px;
+    font-family: "Comic Relief", system-ui; 
+}
+.titulo-principal{
+    /*En este apartado modificamos el titulo de la Verdu*/ 
+    color: var(--primary-green);
+    font-weight: bold;
+    text-shadow: 1rem 1rem 2rem var(--text-color);
+
+}
+.logo{
+    /*En este apartado modificamos el logo de la barra superior*/    
+    width: 7.5rem;
+    height: 5rem;
+
+}
+.usuario-bg{
+    /*En este apartado modificamos el fondo del boton de login*/    
+    background-color: var(--bg-color);
+}
+
+.usuario {
+    /*En este apartado modificamos el boton de login*/ 
+    display: flex;
+    justify-content:space-between; /* Asegura que el logo y el encabezado estén en extremos opuestos */
+    align-items: center;
+    color: var(--locked-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: bold;
+    text-shadow: 1rem 1rem 2rem var(--text-color);
+}
+
+.encabezado-principal{
+    /*En este apartado modificamos el encabezado de la barra superior*/    
+    display: flex;
+    justify-content: space-between; /* Asegura que el logo y el encabezado estén en extremos opuestos */
+    margin: 0, auto; 
+    background-color: var(--bg-color);
+    height: 5rem;
+    display: flex;
+    flex-direction: row; /* Esto asegura que es una fila */
+    /*Centrado Vertical (Eje cruzado) */
+    align-items: center;
+}
+
+.navegacion-principal{
+ /*En este apartado modificamos la barra lateral derecha de navegacion*/   
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    
+}
+.body-principal{
+    /*En este apartado modificamos el cuerpo principal de la pagina web*/    
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: top;
+    padding: 2rem;
+}
+
+.nav-bg{
+    /*En este apartado modificamos el fondo de la barra lateral derecha de navegacion*/    
+    background-color: var(--bg-color);
+}
+.navegacion-principal a{
+    /*En este apartado modificamos los enlaces de la barra lateral derecha de navegacion*/    
+    color: var(--primary-yellow);
+    text-decoration: none;
+    padding: 1rem;
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+.navegacion-principal a:hover{
+    /*En este apartado modificamos el efecto hover de los enlaces de la barra lateral derecha de navegacion*/    
+    color: var(--primary-purple);
+    background-color: var(--primary-green);
+    }

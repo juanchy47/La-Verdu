@@ -1,0 +1,22 @@
+{
+  "name": "verdu-san-antonio",
+  "version": "1.0.0",
+  "description": "Sistema de gestión para verdulería San Antonio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "serialport": "^13.0.0",
+    "socket.io": "^4.7.2"
+  },
+  "keywords": [
+    "verduleria",
+    "pos",
+    "balanza"
+  ],
+  "author": "",
+  "license": "ISC"
+}

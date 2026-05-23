@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Gestión - San Antonio</title>
+  <link rel="stylesheet" href="../css/normalize.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+    
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    /* Efecto suave para las tarjetas */
+    .product-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border-color: #27ae60;
+    }
+
+    /* Fuente digital para la balanza */
+    #pos-scale-weight, #scale-weight {
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body class="bg-[#e9ecef] text-[#2c3e50] transition-colors duration-300">
+
+  <div class="sidebar bg-white h-screen w-64 fixed left-0 top-0 shadow-lg overflow-y-auto z-30">
+    <div class="p-4 flex items-center justify-center border-b border-gray-200">
+      <img src="../img/logoLogin.jpeg" alt="Verdu Logo" class="w-full h-auto">
+    </div>
+    
+    <nav class="p-4">
+      <ul class="space-y-2">
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg bg-[#27ae60] text-white transition-colors">
+            <i class="fas fa-cash-register w-5 text-center text-white"></i>
+            <span class="sidebar-item-text font-semibold">Punto de Venta</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-trash-alt w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Descarte</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-boxes w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Inventario</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-chart-bar w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Reportes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-users w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Clientes</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-truck w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Proveedores</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link flex items-center space-x-3 p-3 rounded-lg hover:bg-[#e9ecef] text-[#2c3e50] transition-colors">
+            <i class="fas fa-cog w-5 text-center text-[#27ae60]"></i>
+            <span class="sidebar-item-text">Configuración</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content ml-64 min-h-screen transition-all duration-300">
+    <header class="bg-white shadow-sm sticky top-0 z-20 border-b border-gray-200">
+      <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="text-xl font-bold hidden md:block text-[#2c3e50]">
+          Punto de Venta: Mitre
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <button class="flex items-center space-x-2 focus:outline-none">
+              <div class="w-8 h-8 rounded-full bg-[#27ae60] flex items-center justify-center text-white">
+                <i class="fas fa-user text-sm"></i>
+              </div>
+              <span class="hidden md:inline-block font-medium text-[#2c3e50]" id="usuario-logueado">Usuario</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    <div class="container mx-auto px-4 py-6">
+      
+      <section class="section-content">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-6 border border-gray-100">
+            <div class="mb-6">
+              <div class="relative">
+                <input type="text" placeholder="Buscar producto por nombre..." 
+                       class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 bg-white text-[#2c3e50] focus:outline-none focus:border-[#27ae60] focus:ring-1 focus:ring-[#27ae60] transition-colors">
+                <i class="fas fa-search absolute left-3 top-4 text-gray-400"></i>
+              </div>
+            </div>
+            
+            <div class="font-bold text-lg mb-3 text-[#2c3e50]">Categorías Populares</div>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <button class="px-4 py-2 bg-[#e9ecef] text-[#2c3e50] rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors border border-gray-200">Frutas</button>
+              <button class="px-4 py-2 bg-[#e9ecef] text-[#2c3e50] rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors border border-gray-200">Verduras</button>
+              <button class="px-4 py-2 bg-[#e9ecef] text-[#2c3e50] rounded-lg text-sm font-semibold hover:bg-gray-200 transition-colors border border-gray-200">Hortalizas</button>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Bananas" data-precio="1.20" data-emoji="🍌">
+                <div class="text-5xl mb-2">🍌</div>
+                <div class="font-bold text-[#2c3e50]">Bananas</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.20/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Manzana Roja" data-precio="2.10" data-emoji="🍎">
+                <div class="text-5xl mb-2">🍎</div>
+                <div class="font-bold text-[#2c3e50]">Manzana Roja</div>
+                <div class="text-[#27ae60] font-bold text-lg">$2.10/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Tomate" data-precio="1.20" data-emoji="🍅">
+                <div class="text-5xl mb-2">🍅</div>
+                <div class="font-bold text-[#2c3e50]">Tomate</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.20/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Papa Lavada" data-precio="0.95" data-emoji="🥔">
+                <div class="text-5xl mb-2">🥔</div>
+                <div class="font-bold text-[#2c3e50]">Papa Lavada</div>
+                <div class="text-[#27ae60] font-bold text-lg">$0.95/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Lechuga" data-precio="1.50" data-emoji="🥬">
+                <div class="text-5xl mb-2">🥬</div>
+                <div class="font-bold text-[#2c3e50]">Lechuga</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.50/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Zanahoria" data-precio="0.85" data-emoji="🥕">
+                <div class="text-5xl mb-2">🥕</div>
+                <div class="font-bold text-[#2c3e50]">Zanahoria</div>
+                <div class="text-[#27ae60] font-bold text-lg">$0.85/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Pepino" data-precio="1.10" data-emoji="🥒">
+                <div class="text-5xl mb-2">🥒</div>
+                <div class="font-bold text-[#2c3e50]">Pepino</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.10/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Cebolla" data-precio="0.75" data-emoji="🧅">
+                <div class="text-5xl mb-2">🧅</div>
+                <div class="font-bold text-[#2c3e50]">Cebolla</div>
+                <div class="text-[#27ae60] font-bold text-lg">$0.75/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Mango" data-precio="2.40" data-emoji="🥭">
+                <div class="text-5xl mb-2">🥭</div>
+                <div class="font-bold text-[#2c3e50]">Mango</div>
+                <div class="text-[#27ae60] font-bold text-lg">$2.40/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Pera" data-precio="1.80" data-emoji="🍐">
+                <div class="text-5xl mb-2">🍐</div>
+                <div class="font-bold text-[#2c3e50]">Pera</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.80/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Naranja" data-precio="1.30" data-emoji="🍊">
+                <div class="text-5xl mb-2">🍊</div>
+                <div class="font-bold text-[#2c3e50]">Naranja</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.30/kg</div>
+              </div>
+              <div class="product-card bg-white rounded-lg border border-gray-200 p-3 cursor-pointer text-center" data-producto="Limón" data-precio="1.50" data-emoji="🍋">
+                <div class="text-5xl mb-2">🍋</div>
+                <div class="font-bold text-[#2c3e50]">Limón</div>
+                <div class="text-[#27ae60] font-bold text-lg">$1.50/kg</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 h-fit border border-gray-100 flex flex-col">
+            <div class="mb-4">
+              <h2 class="font-bold text-xl text-[#2c3e50]">Orden Actual</h2>
+            </div>
+            <div class="border-b border-gray-200 mb-4"></div>
+            <div class="flex items-center bg-[#e9ecef] px-3 py-2 rounded-lg border border-gray-200 mb-6">
+              <span class="text-sm mr-2 text-[#2c3e50] font-bold">Balanza:</span>
+              <div id="pos-scale-weight" class="text-xl font-bold text-[#27ae60]">0.000 kg</div>
+            </div>
+            
+            <div id="items-order" class="flex-1 overflow-y-auto mb-4">
+              <!-- Los items se agregarán dinámicamente aquí -->
+            </div>
+            
+            <div class="mt-auto border-t border-gray-200 pt-4">
+              <div class="flex justify-between py-1">
+                <span class="text-[#2c3e50]">Subtotal</span>
+                <span id="subtotal" class="font-bold text-[#2c3e50]">$0.00</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-[#2c3e50]">IVA (10%)</span>
+                <span id="iva" class="font-bold text-[#2c3e50]">$0.00</span>
+              </div>
+              <div class="flex justify-between py-3 mt-2 text-2xl font-bold border-t border-gray-200">
+                <span class="text-[#2c3e50]">Total</span>
+                <span id="total" class="text-[#27ae60]">$0.00</span>
+              </div>
+            </div>
+            
+            <div class="mt-4 mb-6">
+              <div class="font-bold mb-2 text-[#2c3e50]">Método de Pago</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button class="py-2 px-2 bg-white border border-[#27ae60] text-[#27ae60] rounded-lg text-sm font-bold flex flex-col items-center justify-center hover:bg-[#e9ecef] transition-colors">
+                  <i class="fas fa-money-bill-wave mb-1"></i> Efectivo
+                </button>
+                <button class="py-2 px-2 bg-white border border-gray-300 text-[#2c3e50] rounded-lg text-sm font-bold flex flex-col items-center justify-center hover:bg-[#e9ecef] transition-colors">
+                  <i class="fas fa-credit-card mb-1"></i> Tarjeta
+                </button>
+                <button class="py-2 px-2 bg-white border border-gray-300 text-[#2c3e50] rounded-lg text-sm font-bold flex flex-col items-center justify-center hover:bg-[#e9ecef] transition-colors">
+                  <i class="fas fa-exchange-alt mb-1"></i> Transferencia
+                </button>
+                <button class="py-2 px-2 bg-white border border-gray-300 text-[#2c3e50] rounded-lg text-sm font-bold flex flex-col items-center justify-center hover:bg-[#e9ecef] transition-colors">
+                  <i class="fas fa-qrcode mb-1"></i> QR
+                </button>
+                <button class="py-2 px-2 bg-white border border-gray-300 text-[#2c3e50] rounded-lg text-sm font-bold flex flex-col items-center justify-center hover:bg-[#e9ecef] transition-colors">
+                  <i class="fas fa-university mb-1"></i> Cta. Corriente
+                </button>
+              </div>
+            </div>
+            
+            <button class="w-full py-4 bg-[#27ae60] hover:bg-[#219653] text-white font-bold text-lg rounded-lg shadow-sm flex items-center justify-center transition-colors">
+              <i class="fas fa-check-circle mr-2"></i> Completar Venta
+            </button>
+          </div>
+          
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../src/ventas.js"></script>
+</body>
+</html>
